@@ -1,0 +1,125 @@
+# A worked example: card payments service with a DMZ.
+# Run: threat-model examples/payments-api.yml
+
+system: Payments API
+
+assets:
+  - id: card-data
+    name: Cardholder data (PAN, expiry)
+    classification: restricted
+  - id: signing-keys
+    name: Merchant signing keys
+    classification: restricted
+  - id: ledger
+    name: Transaction ledger
+    classification: confidential
+
+trust_boundaries:
+  - id: internet
+    name: Untrusted internet
+  - id: dmz
+    name: DMZ
+  - id: internal
+    name: Internal network
+
+components:
+  - id: merchant
+    name: Merchant client
+    boundary: internet
+  - id: gateway
+    name: API gateway
+    boundary: dmz
+  - id: api
+    name: Payments API
+    boundary: internal
+  - id: worker
+    name: Settlement worker
+    boundary: internal
+  - id: db
+    name: Transaction store
+    boundary: internal
+  - id: kms
+    name: Key management service
+    boundary: internal
+
+flows:
+  - from: merchant
+    to: gateway
+    data: [card-data]
+    protocol: HTTPS
+  - from: gateway
+    to: api
+    data: [card-data]
+    protocol: mTLS
+  - from: api
+    to: db
+    data: [card-data, ledger]
+    protocol: SQL
+  - from: api
+    to: kms
+    data: [signing-keys]
+    protocol: gRPC
+  - from: worker
+    to: db
+    data: [ledger]
+    protocol: SQL
+
+threats:
+  - id: T-01
+    component: gateway
+    stride: spoofing
+    title: Attacker impersonates a merchant with a stolen API key
+    likelihood: high
+    impact: high
+    status: open
+    mitigations:
+      - Require mTLS client certificates per merchant
+      - Rotate keys automatically every 90 days
+
+  - id: T-02
+    component: api
+    stride: tampering
+    title: Amount rewritten in transit between gateway and API
+    likelihood: medium
+    impact: high
+    status: mitigated
+    mitigations:
+      - Sign the request body at the gateway and verify it at the API
+
+  - id: T-03
+    component: db
+    stride: information-disclosure
+    title: Unencrypted PANs readable from a database snapshot
+    likelihood: medium
+    impact: high
+    status: open
+    mitigations:
+      - Column-level encryption with keys held in KMS
+
+  - id: T-04
+    component: worker
+    stride: repudiation
+    title: Settlement batch replayed without an audit trail
+    likelihood: low
+    impact: medium
+    status: open
+
+  - id: T-05
+    component: kms
+    stride: elevation-of-privilege
+    title: Compromised worker can decrypt all merchant keys
+    likelihood: low
+    impact: high
+    status: open
+    mitigations:
+      - Scope each key to a single merchant
+
+  - id: T-06
+    component: gateway
+    stride: denial-of-service
+    title: Connection flood from a single ASN exhausts the gateway
+    likelihood: high
+    impact: medium
+    status: accepted
+    mitigations:
+      - Upstream scrubbing is cheaper than local mitigation at this volume

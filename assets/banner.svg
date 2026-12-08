@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="threat-model">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0812"/>
+      <stop offset="100%" stop-color="#16121f"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#flow)" stroke-width="1.6">
+    <rect x="742" y="62" width="132" height="46" rx="8"/>
+    <rect x="742" y="140" width="132" height="46" rx="8"/>
+    <rect x="962" y="62" width="132" height="46" rx="8"/>
+    <rect x="962" y="140" width="132" height="46" rx="8"/>
+    <path d="M874 85 H 962" stroke-dasharray="5 4"/>
+    <path d="M874 163 H 962" stroke-dasharray="5 4"/>
+    <path d="M808 108 V 140"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#b9a8e8">
+    <text x="758" y="90">gateway</text>
+    <text x="758" y="168">worker</text>
+    <text x="978" y="90">api</text>
+    <text x="978" y="168">store</text>
+  </g>
+  <text x="72" y="94" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace" font-size="42" font-weight="600" fill="#f4f1fb">threat-model</text>
+  <text x="74" y="130" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" fill="#a39bb8">A STRIDE model that is validated, not just written</text>
+  <text x="74" y="158" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#6f6584">YAML → schema → risk register → mermaid DFD</text>
+</svg>
