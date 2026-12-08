@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Sleigh-stack/threat-model/actions/workflows/ci.yml/badge.svg)](https://github.com/Sleigh-stack/threat-model/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-41%20passing-2dd4bf)](tests)
-[![Python](https://img.shields.io/badge/python-3.9%2B-a78bfa)](https://www.python.org)
+[![Python](https://img.shields.io/badge/python-3.10%2B-a78bfa)](https://www.python.org)
 [![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 
 </div>

@@ -7,7 +7,7 @@ name = "threat-model"
 version = "1.0.0"
 description = "Validate a STRIDE threat model written as YAML and render it as a review document, data-flow diagram and risk register."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Vedant", email = "email2vedantk@gmail.com" }]
 keywords = ["security", "threat-modelling", "stride", "dfd", "architecture"]
@@ -18,7 +18,7 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.12",
   "Topic :: Security",
   "Topic :: Software Development :: Documentation",
